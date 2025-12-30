@@ -1,0 +1,12 @@
+model Auth {
+  id                    String   @id @default(uuid())
+  phoneNumber           String   @unique
+  countryCode           String
+  isPhoneNumberVerified Boolean  @default(false)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  todos Todo[]
+
+  @@map("auth")
+}

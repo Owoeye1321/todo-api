@@ -1,0 +1,16 @@
+model Todo {
+  id          String    @id @default(uuid())
+  authId      String
+  title       String
+  description String?
+  isCompleted Boolean   @default(false)
+  priority    String    @default("medium")
+  dueDate     DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  auth Auth @relation(fields: [authId], references: [id], onDelete: Cascade)
+
+  @@index([authId])
+  @@map("todo")
+}

@@ -1,0 +1,168 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+"""Input for creating a new todo"""
+input CreateTodoInput {
+  """Description of the todo"""
+  description: String
+
+  """Due date for the todo"""
+  dueDate: DateTime
+
+  """Priority level: low, medium, or high"""
+  priority: String
+
+  """Title of the todo"""
+  title: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+"""Input for user login"""
+input LoginInput {
+  """Country code for the phone number"""
+  countryCode: String!
+
+  """User phone number"""
+  phoneNumber: String!
+}
+
+"""Login response - returns verification token for OTP verification"""
+type LoginResponse {
+  """Response message"""
+  message: String!
+
+  """Indicates whether OTP verification is required"""
+  requiresVerification: Boolean!
+
+  """Verification token for OTP verification"""
+  verificationToken: String!
+}
+
+type Mutation {
+  """Create a new todo"""
+  createTodo(input: CreateTodoInput!): TodoType!
+
+  """Delete a todo by ID"""
+  deleteTodo(id: ID!): Boolean!
+
+  """Login user by phone number - sends OTP for verification"""
+  login(input: LoginInput!): LoginResponse!
+
+  """Refresh access token using a valid refresh token"""
+  refreshTokens(input: RefreshTokenInput!): TokenResponse!
+
+  """Register a new user with phone number and send OTP for verification"""
+  register(input: RegisterInput!): RegisterResponse!
+
+  """Update an existing todo"""
+  updateTodo(id: ID!, input: UpdateTodoInput!): TodoType!
+
+  """Verify OTP and receive access and refresh tokens"""
+  verifyOtp(input: VerifyOtpInput!): TokenResponse!
+}
+
+type Query {
+  """Health check for auth service"""
+  authHealth: String!
+
+  """Get a todo by ID"""
+  todo(id: ID!): TodoType!
+
+  """Health check for todo service"""
+  todoHealth: String!
+
+  """Get all todos for the current user"""
+  todos: [TodoType!]!
+}
+
+"""Input for refreshing tokens"""
+input RefreshTokenInput {
+  """Refresh token to obtain new access tokens"""
+  refreshToken: String!
+}
+
+"""Input for user registration"""
+input RegisterInput {
+  """Country code for the phone number"""
+  countryCode: String!
+
+  """User phone number"""
+  phoneNumber: String!
+}
+
+"""Response after registration with OTP sent"""
+type RegisterResponse {
+  """Success message"""
+  message: String!
+
+  """Token to be used for OTP verification"""
+  verificationToken: String!
+}
+
+"""Todo item"""
+type TodoType {
+  """Creation timestamp"""
+  createdAt: DateTime!
+
+  """Description of the todo"""
+  description: String
+
+  """Due date for the todo"""
+  dueDate: DateTime
+
+  """Unique identifier of the todo"""
+  id: ID!
+
+  """Completion status of the todo"""
+  isCompleted: Boolean!
+
+  """Priority level: low, medium, or high"""
+  priority: String!
+
+  """Title of the todo"""
+  title: String!
+
+  """Last update timestamp"""
+  updatedAt: DateTime!
+}
+
+"""Token response containing access and refresh tokens"""
+type TokenResponse {
+  """JWT access token for authenticating API requests"""
+  accessToken: String!
+
+  """JWT refresh token for obtaining new access tokens"""
+  refreshToken: String!
+}
+
+"""Input for updating an existing todo"""
+input UpdateTodoInput {
+  """Description of the todo"""
+  description: String
+
+  """Due date for the todo"""
+  dueDate: DateTime
+
+  """Completion status of the todo"""
+  isCompleted: Boolean
+
+  """Priority level: low, medium, or high"""
+  priority: String
+
+  """Title of the todo"""
+  title: String
+}
+
+"""Input for OTP verification"""
+input VerifyOtpInput {
+  """6-digit OTP code sent via SMS"""
+  otp: String!
+
+  """Verification token received from register or login"""
+  verificationToken: String!
+}
